@@ -3,7 +3,7 @@ namespace Cigi
 {
     public partial class Form1 : Form
     {
-        private readonly DbHelper dbHelper = new(@"C:\Users\marky\OneDrive\Dokumentumok\AdatBazisok\DohanyUj.db");
+        private readonly DbHelper dbHelper = new(DbHelper.AdatbazisUtvonala());
         // cigiDohany ára változó
         private decimal cigiDohanyAr;
         // pipaDohany ára változó

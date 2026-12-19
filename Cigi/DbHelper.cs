@@ -7,7 +7,23 @@ namespace Cigi
 {
     internal class DbHelper(string dbPath)
     {
-        private readonly string _connectionString = $"Data Source={dbPath}";        
+        private readonly string _connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = dbPath,
+            Mode = SqliteOpenMode.ReadWrite
+        }.ToString();
+
+        internal static string AdatbazisUtvonala()
+        {
+            const string adatbazisFajlnev = "DohanyUj.db";
+            for (DirectoryInfo? mappa = new(AppContext.BaseDirectory); mappa != null; mappa = mappa.Parent)
+            {
+                if (File.Exists(Path.Combine(mappa.FullName, "Cigi.sln")))
+                    return Path.Combine(mappa.FullName, adatbazisFajlnev);
+            }
+
+            return Path.Combine(AppContext.BaseDirectory, adatbazisFajlnev);
+        }
 
         // Általános lekérdezés, ami DataTable-t ad vissza
         public DataTable ExecuteQuery(string query, params SqliteParameter[] parameters)
